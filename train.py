@@ -4,7 +4,6 @@ from pathlib import Path
 from tensorflow import keras
 from tensorflow.keras import layers
 
-
 # Настройки
 project_dir = Path(__file__).absolute().parent
 data_dir = project_dir / "dataset"

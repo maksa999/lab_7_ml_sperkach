@@ -7,7 +7,6 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from tensorflow import keras
 
-
 ROOT = Path(__file__).absolute().parent
 MODEL_PATH = ROOT / "model.keras"
 CLASSES_PATH = ROOT / "classes.json"
@@ -23,11 +22,9 @@ class_names = json.loads(CLASSES_PATH.read_text(encoding="utf-8"))
 _, height, width, _ = model.input_shape
 app = FastAPI(title="Классификация изображений")
 
-
 @app.get("/")
 def home():
     return FileResponse(ROOT / "templates" / "index.html", media_type="text/html")
-
 
 @app.post("/predict")
 async def predict(request: Request):
@@ -50,7 +47,6 @@ async def predict(request: Request):
     # Берем вероятность предсказанного класса и переводим в проценты
     confidence = float(scores[predicted_class]) * 100
     return {"class": class_name, "label": LABELS.get(class_name, class_name), "confidence": f"{confidence:.1f}%"}
-
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
