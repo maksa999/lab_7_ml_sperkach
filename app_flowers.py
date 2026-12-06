@@ -26,7 +26,7 @@ app = FastAPI(title="Классификация изображений")
 
 @app.get("/")
 def home():
-    return FileResponse(ROOT / "templates" / "flowers_index.html", media_type="text/html")
+    return FileResponse(ROOT / "templates" / "index.html", media_type="text/html")
 
 
 @app.post("/predict")
@@ -47,7 +47,9 @@ async def predict(request: Request):
     # Индекс максимальной оценки совпадает с номером класса.
     predicted_class = int(scores.argmax())
     class_name = class_names[predicted_class]
-    return {"class": class_name, "label": LABELS.get(class_name, class_name)}
+    # Берем вероятность предсказанного класса и переводим в проценты
+    confidence = float(scores[predicted_class]) * 100
+    return {"class": class_name, "label": LABELS.get(class_name, class_name), "confidence": f"{confidence:.1f}%"}
 
 
 if __name__ == "__main__":
