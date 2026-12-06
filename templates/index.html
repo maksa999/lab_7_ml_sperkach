@@ -87,7 +87,7 @@
                 const data = await response.json();
 
                 if (response.ok) {
-                    result.textContent = `Результат: ${data.label}` (уверенность: ${data.confidence})`;
+                    result.textContent = `Результат: ${data.label} (уверенность: ${data.confidence})`;
                     result.style.color = '#059669'; // Зеленый
                 } else {
                     result.textContent = data.detail || 'Ошибка';
