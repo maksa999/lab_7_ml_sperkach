@@ -7,9 +7,9 @@ from tensorflow.keras import layers
 # Настройки
 project_dir = Path(__file__).absolute().parent
 data_dir = project_dir / "dataset"
-image_size = (96, 96)
+image_size = (128, 128)
 batch_size = 16
-epochs = 10
+epochs = 20
 keras.utils.set_random_seed(42)
 
 # Загружаем готовые папки. Keras берёт названия классов из train.
@@ -38,12 +38,14 @@ model = keras.Sequential([
     keras.Input(shape=(*image_size, 3)),
     layers.Rescaling(1 / 255),
     # Блок извлечения признаков
-    layers.Conv2D(16, 3, padding="same", activation="relu"),
-    layers.MaxPooling2D(),
     layers.Conv2D(32, 3, padding="same", activation="relu"),
     layers.MaxPooling2D(),
     layers.Conv2D(64, 3, padding="same", activation="relu"),
+    layers.MaxPooling2D(),
+    layers.Conv2D(128, 3, padding="same", activation="relu"),
     layers.GlobalAveragePooling2D(),
+    layers.Dense(64, activation="relu"),
+    layers.Dropout(0.3),
     layers.Dense(len(class_names), activation="softmax"),
 ])
 model.compile(optimizer="adam", loss="sparse_categorical_crossentropy", metrics=["accuracy"])
